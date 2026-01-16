@@ -1,7 +1,6 @@
 package uz.pdp.user;
 
 import org.springframework.jdbc.core.RowMapper;
-import org.springframework.lang.Nullable;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

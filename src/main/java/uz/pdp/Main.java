@@ -1,22 +1,22 @@
 package uz.pdp;
 
-import org.springframework.context.support.ClassPathXmlApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import uz.pdp.config.AppConfig;
 import uz.pdp.user.User;
 import uz.pdp.user.UserDAO;
-
-import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
 
-        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("ioc_settings.xml");
+        AnnotationConfigApplicationContext context =
+                new AnnotationConfigApplicationContext(AppConfig.class  );
         UserDAO userDAO = context.getBean(UserDAO.class);
 
 
         /// create users and save to database
-//        userDAO.save(createUser("alice", "alice123", 25));
-//        userDAO.save(createUser("bob", "bob123", 28));
-//        userDAO.save(createUser("charlie", "charlie123", 22));
+        userDAO.save(createUser("alicwe", "alicwe123", 25));
+        userDAO.save(createUser("bobw", "bobw123", 28));
+        userDAO.save(createUser("charlwie", "charliew123", 22));
 
         /// find user by id
 //        User userDAOById = userDAO.findById(3);
@@ -38,7 +38,7 @@ public class Main {
 //        userDAO.update(user);
 
         /// delete user by id
-        userDAO.deleteById(3);
+//        userDAO.deleteById(3);
 
     }
 
