@@ -2,7 +2,6 @@ package uz.pdp.user;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
-import org.springframework.lang.Nullable;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -14,14 +13,18 @@ public class UserDAO {
     public UserDAO(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
+
+
     public void save(User user){
-        String sql = "insert into users (username, password, age) values (?, ?, ?)";
-        jdbcTemplate.update(sql, user.getUsername(), user.getPassword(), user.getAge());
+        jdbcTemplate.update("insert into users (username, password, age) values (?, ?, ?)", user.getUsername(), user.getPassword(), user.getAge());
+    }
+
+    public void update(User user){
+        jdbcTemplate.update("update users set username = ?, password = ?, age = ? where id = ?", user.getUsername(), user.getPassword(), user.getAge(), user.getId());
     }
 
     public User findById(Integer id){
-        String sql = "select * from users where id = ?";
-        return jdbcTemplate.queryForObject(sql, new UserRowMapper(), id);
+        return jdbcTemplate.queryForObject("select * from users where id = ?", new UserRowMapper(), id);
     }
 
     public List<User> findAll(){
@@ -31,5 +34,10 @@ public class UserDAO {
         return jdbcTemplate.query(
                 "select * from users where age > ? and age < ?",
                 new UserRowMapper(), fromAge, toAge);
+    }
+
+    public void deleteById(Integer id){
+        jdbcTemplate.update("delete from users where id = ?", id);
+        System.out.println("User with id " + id + " deleted successfully.");
     }
 }
